@@ -1,0 +1,43 @@
+CREATE TABLE students (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    age INTEGER,
+    course TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO students (name, email, age, course) VALUES
+('Alice Johnson', 'alice.j@example.com', 19, 'Computer Science'),
+('Bob Smith', 'bob.s@example.com', 22, 'Data Science'),
+('Charlie Davis', 'charlie.d@example.com', 21, 'Mathematics'),
+('Diana Prince', 'diana.p@example.com', 20, 'Physics'),
+('Ethan Hunt', 'ethan.h@example.com', 23, 'Data Science'),
+('Fiona Glenanne', 'fiona.g@example.com', 18, 'Computer Science');
+
+-- Fetch all students
+SELECT * FROM students;
+
+-- Fetch students older than 20
+SELECT * FROM students WHERE age > 20;
+
+-- Fetch only name and email columns
+SELECT name, email FROM students;
+
+-- Fetch students enrolled in a specific course (e.g., Data Science)
+SELECT * FROM students WHERE course = 'Data Science';
+-- Update the age of one student (e.g., Alice Johnson, id 1)
+UPDATE students 
+SET age = 20 
+WHERE id = 1;
+
+-- Update the course for all students enrolled in 'Mathematics' to 'Applied Math'
+UPDATE students 
+SET course = 'Applied Math' 
+WHERE course = 'Mathematics';
+-- Delete one student using id
+DELETE FROM students 
+WHERE id = 5;
+
+-- Delete all students below 19 years old
+DELETE FROM students 
+WHERE age < 19;
